@@ -1,12 +1,18 @@
 {
   lib,
+  self,
   ...
 }:
 
 {
   perSystem =
-    { config, ... }:
+    { config, pkgs, ... }:
+    let
+      packages = import "${self}/packages.nix" { inherit pkgs; };
+    in
     {
-      packages = lib.filterAttrs (_: lib.isDerivation) config.legacyPackages;
+      # Names from `packages.nix` and values from `legacyPackages`. Filtering
+      # `legacyPackages` instead would evaluate every package.
+      packages = lib.intersectAttrs packages config.legacyPackages;
     };
 }
