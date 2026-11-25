@@ -18,7 +18,6 @@ in
         hooks = {
           comrak.enable = true;
           deadnix.enable = true;
-          # flake-checker.enable = true; # https://github.com/DeterminateSystems/flake-checker/issues/233
           flint.enable = true;
           nil.enable = true;
           nixf-diagnose.enable = true;
