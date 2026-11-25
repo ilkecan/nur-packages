@@ -35,6 +35,6 @@
             ;
         };
       }
-      // lib.mapAttrs' (name: lib.nameValuePair "${name}-package") ciPackages;
+      // lib.mapAttrs' (name: lib.nameValuePair "package-${name}") ciPackages;
     };
 }
