@@ -14,6 +14,9 @@
       ...
     }:
     let
+      # Which checks exist depends on each package's `meta`, so a package that
+      # fails before that (e.g. a missing `callPackage` argument or a `throw` in
+      # its expression) breaks every check, not just its own.
       ciPackages = lib.filterAttrs (
         _: package:
         lib.meta.availableOn { inherit system; } package
