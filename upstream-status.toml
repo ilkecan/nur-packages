@@ -4,6 +4,8 @@ pr = "https://github.com/NixOS/nixpkgs/pull/542677"
 [eez-studio]
 pr = "https://github.com/NixOS/nixpkgs/pull/493671"
 
+[flake-input-linter]
+
 [fmodstudio]
 pr = "https://github.com/NixOS/nixpkgs/pull/491823"
 
