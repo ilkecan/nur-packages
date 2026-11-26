@@ -193,6 +193,9 @@ in
 
   nixosUtils = import ./nixos-utils.nix { inherit lib nixpkgs; };
 
+  nurPackage =
+    pkgs: name: pkgs.nur.repos.ilkecan.${name} or (import ../packages.nix { inherit pkgs; }).${name};
+
   storePathName = path: substring 33 (-1) (baseNameOf path);
 
   writeNushellScript =
