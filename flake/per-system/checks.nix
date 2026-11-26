@@ -1,15 +1,16 @@
 {
   lib,
-  self,
   ...
 }:
 
 {
+  imports = [
+    ./checks/health-check.nix
+  ];
+
   perSystem =
     {
       config,
-      lib',
-      pkgs,
       system,
       ...
     }:
@@ -24,17 +25,6 @@
       ) config.packages;
     in
     {
-      checks = {
-        health-check = import ./checks/health-check.nix {
-          inherit
-            config
-            lib
-            lib'
-            pkgs
-            self
-            ;
-        };
-      }
-      // lib.mapAttrs' (name: lib.nameValuePair "package-${name}") ciPackages;
+      checks = lib.mapAttrs' (name: lib.nameValuePair "package-${name}") ciPackages;
     };
 }
