@@ -16,6 +16,7 @@
     ./modules.nix
     ./nixos-modules.nix
     ./per-system
+    ./platforms.nix
     ./systems.nix
   ];
 }

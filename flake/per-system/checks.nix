@@ -6,6 +6,7 @@
 {
   imports = [
     ./checks/health-check.nix
+    ./checks/platforms.nix
   ];
 
   perSystem =
