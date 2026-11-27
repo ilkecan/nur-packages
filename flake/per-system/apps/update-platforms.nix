@@ -17,7 +17,9 @@
         # evaluation leaves the file intact.
         text = ''
           cd "$(git rev-parse --show-toplevel)"
-          platforms=$(nix eval --json .#apps.${system}.update-platforms.meta.byPackage | jq -S .)
+          # `.#.` skips Nix's search in `packages`, whose names come from the
+          # file this writes, so it works even when that file is invalid.
+          platforms=$(nix eval --json .#.apps.${system}.update-platforms.meta.byPackage | jq -S .)
           printf '%s\n' "$platforms" > flake/platforms.json
         '';
       };

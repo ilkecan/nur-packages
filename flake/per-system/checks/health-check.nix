@@ -8,7 +8,11 @@
 let
   upstreamStatus = lib.importTOML "${self}/upstream-status.toml";
 
+  pkgNames = lib.attrNames (lib.readDir "${self}/packages");
   tomlNames = lib.attrNames upstreamStatus;
+
+  missingFromToml = lib.subtractLists tomlNames pkgNames;
+  staleInToml = lib.subtractLists pkgNames tomlNames;
 
   mergedWithoutRemoveAfter = lib.filter (
     name:
@@ -24,13 +28,7 @@ let
 in
 {
   perSystem =
-    { config, pkgs, ... }:
-    let
-      pkgNames = lib.attrNames config.packages;
-
-      missingFromToml = lib.subtractLists tomlNames pkgNames;
-      staleInToml = lib.subtractLists pkgNames tomlNames;
-    in
+    { pkgs, ... }:
     {
       checks.health-check = pkgs.runCommand "health-check" { } (
         assert lib.assertMsg (missingFromToml == [ ]) ''
