@@ -1,18 +1,21 @@
 {
+  config,
   lib,
-  self,
   ...
 }:
 
+let
+  inherit (config) platforms;
+in
 {
   perSystem =
-    { config, pkgs, ... }:
+    { config, system, ... }:
     let
-      packages = import "${self}/packages.nix" { inherit pkgs; };
+      # Names from `flake/platforms.json`, because filtering by `meta` would
+      # evaluate every package.
+      available = lib.filterAttrs (_: entry: entry.available) platforms.recorded.bySystem.${system};
     in
     {
-      # Names from `packages.nix` and values from `legacyPackages`. Filtering
-      # `legacyPackages` instead would evaluate every package.
-      packages = lib.intersectAttrs packages config.legacyPackages;
+      packages = lib.intersectAttrs available config.legacyPackages;
     };
 }
