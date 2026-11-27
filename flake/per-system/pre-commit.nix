@@ -1,4 +1,5 @@
 {
+  lib,
   ...
 }:
 
@@ -13,19 +14,42 @@ in
   perSystem =
     { config, pkgs, ... }:
     {
-      pre-commit.settings = {
-        package = pkgs.prek;
-        hooks = {
-          comrak.enable = true;
-          deadnix.enable = true;
-          flint = {
-            enable = true;
-            # Reuses this flake's evaluation of the package.
-            package = config.packages.flake-input-linter;
+      pre-commit = {
+        # Replaced by `checks.pre-commit`, which skips the `platforms` hook.
+        check.enable = false;
+        settings = {
+          package = pkgs.prek;
+          hooks = {
+            comrak.enable = true;
+            deadnix.enable = true;
+            flint = {
+              enable = true;
+              # Reuses this flake's evaluation of the package.
+              package = config.packages.flake-input-linter;
+            };
+            nil.enable = true;
+            nixf-diagnose.enable = true;
+            nixfmt.enable = true;
+            platforms = {
+              enable = true;
+              entry = config.apps.update-platforms.program;
+              pass_filenames = false;
+              # The generated file's inputs and generator, plus the file itself
+              # so that hand edits and merge conflicts get regenerated.
+              files = "^(${
+                lib.concatStringsSep "|" [
+                  "flake\\.lock"
+                  "flake/platforms\\.(json|nix)"
+                  "flake/systems\\.nix"
+                  "flake/per-system/apps/update-platforms\\.nix"
+                  "packages/[^/]+/package\\.nix"
+                ]
+              })$";
+              raw.include_deleted = true;
+              # TODO: uncomment once git-hooks.nix has a967d66 (2026-11-25).
+              # formatter = false;
+            };
           };
-          nil.enable = true;
-          nixf-diagnose.enable = true;
-          nixfmt.enable = true;
         };
       };
     };

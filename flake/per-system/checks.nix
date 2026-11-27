@@ -11,6 +11,7 @@ in
   imports = [
     ./checks/health-check.nix
     ./checks/platforms.nix
+    ./checks/pre-commit.nix
   ];
 
   perSystem =
