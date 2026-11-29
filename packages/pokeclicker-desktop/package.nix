@@ -1,15 +1,18 @@
 {
   lib,
+  _experimental-update-script-combinators,
   buildNpmPackage,
   dpkg,
   electron,
   fetchFromGitHub,
   fpm,
+  jq,
   makeWrapper,
   nix-update-script,
+  runCommand,
 }:
 
-buildNpmPackage (_finalAttrs: {
+buildNpmPackage (finalAttrs: {
   pname = "pokeclicker-desktop";
   version = "1.2.0-unstable-2022-12-31";
 
@@ -86,11 +89,48 @@ buildNpmPackage (_finalAttrs: {
     runHook postInstall
   '';
 
-  # TODO remove `extraArgs` after 1.2.1+
-  passthru.updateScript = nix-update-script {
-    extraArgs = [
-      "--version"
-      "branch"
+  passthru = {
+    # Fails if any removed entry is missing, so the patch never silently
+    # becomes a no-op.
+    removeRegisterSchemePatch =
+      runCommand "remove-register-scheme.patch" { nativeBuildInputs = [ jq ]; }
+        ''
+          jq '
+            def drop(path):
+              if getpath(path) == null then error("\(path) not found") else delpaths([path]) end;
+            drop(["packages", "node_modules/register-scheme"])
+            | drop(["packages", "node_modules/discord-rpc", "optionalDependencies", "register-scheme"])
+            | del(.packages["node_modules/discord-rpc"].optionalDependencies | select(. == {}))
+            | drop(["dependencies", "register-scheme"])
+            | drop(["dependencies", "discord-rpc", "requires", "register-scheme"])
+          ' ${finalAttrs.src}/package-lock.json > package-lock.json
+          diff -u --label a/package-lock.json --label b/package-lock.json \
+            ${finalAttrs.src}/package-lock.json package-lock.json > $out || [ $? -eq 1 ]
+        '';
+
+    # The patch has to be regenerated between updating `src` and `npmDepsHash`.
+    updateScript = _experimental-update-script-combinators.sequence [
+      (nix-update-script {
+        extraArgs = [
+          # TODO remove `--version branch` after 1.2.1+
+          "--version"
+          "branch"
+          "--src-only"
+        ];
+      })
+      (
+        _experimental-update-script-combinators.copyAttrOutputToFile "pokeclicker-desktop.removeRegisterSchemePatch" ./remove-register-scheme.patch
+        # `sequence` rejects mixing "silent" scripts with undeclared ones.
+        // {
+          supportedFeatures = [ ];
+        }
+      )
+      (nix-update-script {
+        extraArgs = [
+          "--version"
+          "skip"
+        ];
+      })
     ];
   };
 
