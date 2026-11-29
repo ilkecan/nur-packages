@@ -5,7 +5,7 @@
   buildNpmPackage,
 }:
 
-buildNpmPackage {
+buildNpmPackage (_finalAttrs: {
   pname = "bitburner-electron";
   inherit version;
 
@@ -18,4 +18,4 @@ buildNpmPackage {
     mkdir $out
     cp -r . $out
   '';
-}
+})
