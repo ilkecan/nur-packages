@@ -22,13 +22,9 @@ buildNpmPackage (_finalAttrs: {
     hash = "sha256-sGIH8E8yZNy9kcQSjWygF3PYykIPUrlfHQxdSTTP8SE=";
   };
 
-  npmDepsHash = "sha256-FA5S4u6XV8B5474fwcORwlZq+eo5FsdMGDQuM+fesaQ=";
+  npmDepsHash = "sha256-ElUydwCo1kxSBTVo9eFBWkDHbfnqLA9VoMBX1BKVLaI=";
 
   __structuredAttrs = true;
-
-  # Required solely for discord-rpc's optional register-scheme Git dependency,
-  # which has an install script but no lock file.
-  forceGitDeps = true;
 
   env = {
     ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
@@ -39,6 +35,13 @@ buildNpmPackage (_finalAttrs: {
     dpkg
     fpm
     makeWrapper
+  ];
+
+  patches = [
+    # discord-rpc's optional register-scheme Git dependency requires
+    # `forceGitDeps` and `makeCacheWritable`. Safe to remove because
+    # discord-rpc only uses it outside Electron.
+    ./remove-register-scheme.patch
   ];
 
   postPatch = ''
