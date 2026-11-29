@@ -21,6 +21,8 @@ buildNpmPackage (finalAttrs: {
 
   npmDepsHash = "sha256-zQQ1PV5NhzD1LJVXUmW6hW479JfZ5qWTnjxfSIz/XVA=";
 
+  __structuredAttrs = true;
+
   env = {
     ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
   };

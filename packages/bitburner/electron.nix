@@ -12,6 +12,8 @@ buildNpmPackage (_finalAttrs: {
   src = src + "/electron";
   npmDepsHash = "sha256-esWF/kNXcs2BVXsHvlnQRv9CACf+/UBs79A03EV7Zps=";
 
+  __structuredAttrs = true;
+
   dontNpmBuild = true;
 
   installPhase = ''

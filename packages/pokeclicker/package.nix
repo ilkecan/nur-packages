@@ -25,6 +25,8 @@ buildNpmPackage (finalAttrs: {
 
   npmDepsHash = "sha256-HC3fmGclhvjA3tSTVndWN5z1K6nG7KX29tRwnC1DGyw=";
 
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     copyDesktopItems
     icoutils

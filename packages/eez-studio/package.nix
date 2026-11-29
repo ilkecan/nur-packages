@@ -28,6 +28,9 @@ buildNpmPackage (finalAttrs: {
 
   npmDepsHash = "sha256-bKVb41kpx/5J28pgsqpD1ET6yYxYAzPbTwFq2hhuhuo=";
 
+  # https://github.com/NixOS/nixpkgs/pull/547948
+  # __structuredAttrs = true;
+
   env = {
     ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
     npm_config_build_from_source = "true";
