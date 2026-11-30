@@ -2,11 +2,11 @@
   lib,
   buildNpmPackage,
   cmake,
-  copyDesktopItems,
+  dpkg,
   electron,
   fetchFromGitHub,
+  fpm,
   icoutils,
-  makeDesktopItem,
   makeWrapper,
   nix-update-script,
   pngquant,
@@ -34,6 +34,7 @@ buildNpmPackage (finalAttrs: {
   env = {
     ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
     npm_config_build_from_source = "true";
+    USE_SYSTEM_FPM = "true";
   };
 
   npmFlags = [
@@ -47,7 +48,8 @@ buildNpmPackage (finalAttrs: {
 
   nativeBuildInputs = [
     cmake
-    copyDesktopItems
+    dpkg
+    fpm
     icoutils
     makeWrapper
   ];
@@ -73,10 +75,11 @@ buildNpmPackage (finalAttrs: {
     npm rebuild ${lib.escapeShellArgs finalAttrs.npmFlags}
   '';
 
+  # Build upstream's deb target so Electron Builder remains the source of truth
+  # for the desktop entry, MIME types and icon layout extracted below.
   postBuild = ''
     npm exec electron-builder -- \
-      --linux \
-      --dir \
+      --linux deb \
       --config.electronDist=${electron.dist} \
       --config.electronVersion=${electron.version} \
     ;
@@ -93,37 +96,22 @@ buildNpmPackage (finalAttrs: {
       --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}" \
       --inherit-argv0
 
-    install -Dm644 ${./mime-info.xml} $out/share/mime/packages/eez-studio.xml
+    deb_root=$(mktemp -d)
+    dpkg-deb --extract dist/*.deb "$deb_root"
+    cp -r "$deb_root/usr/share/"{applications,icons,mime} $out/share
 
+    substituteInPlace $out/share/applications/eezstudio.desktop \
+      --replace-fail '/opt/EEZ Studio/eezstudio' "$out/bin/eez-studio"
+
+    # The deb only has the 512x512 icon, so add the smaller sizes from icon.ico.
     icotool -x icon.ico
     for f in icon_*.png; do
       res=$(basename "$f" ".png" | cut -d"_" -f3 | cut -d"x" -f1-2)
-      install -Dm644 "$f" "$out/share/icons/hicolor/$res/apps/eez-studio.png"
-    done;
+      install -Dm644 "$f" "$out/share/icons/hicolor/$res/apps/eezstudio.png"
+    done
 
     runHook postInstall
   '';
-
-  # https://github.com/eez-open/studio/blob/master/installation/make-electron-builder-yml.ts
-  desktopItems = [
-    (makeDesktopItem {
-      name = finalAttrs.pname;
-      desktopName = "EEZ Studio";
-      exec = "eez-studio %U";
-      terminal = false;
-      type = "Application";
-      icon = "eez-studio";
-      startupWMClass = "EEZ Studio";
-      comment = "EEZ Studio is a free and open source cross-platform low-code tool for embedded GUIs. Built-in EEZ Flow enables the creation of complex scenarios for test and measurement automation, and the Instruments feature offers remote control of multiple T&M equipment.";
-      mimeTypes = [
-        "application/x-eez-project"
-        "application/x-eez-dashboard"
-      ];
-      categories = [
-        "Utility"
-      ];
-    })
-  ];
 
   # TODO remove `extraArgs` after 0.29.1+
   passthru.updateScript = nix-update-script {
