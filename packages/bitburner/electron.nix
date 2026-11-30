@@ -10,7 +10,7 @@ buildNpmPackage (_finalAttrs: {
   inherit version;
 
   src = src + "/electron";
-  npmDepsHash = "sha256-esWF/kNXcs2BVXsHvlnQRv9CACf+/UBs79A03EV7Zps=";
+  npmDepsHash = "sha256-YUeDgOydk5hISNdlanfec7KfUxSQB4czeNE3PBMVKCk=";
 
   __structuredAttrs = true;
 

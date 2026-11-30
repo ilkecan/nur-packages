@@ -10,16 +10,16 @@
 
 buildNpmPackage (finalAttrs: {
   pname = "bitburner";
-  version = "3.0.1";
+  version = "3.0.2";
 
   src = fetchFromGitHub {
     owner = "bitburner-official";
     repo = "bitburner-src";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-6S3UWDNmpCvkfMscncb+Ca3GTwCiF8cugs30Og5DT6c=";
+    hash = "sha256-dknZU/zwnE3GyBzYv8yN+PXVGe/D5LxBp8IeJ6zHRI8=";
   };
 
-  npmDepsHash = "sha256-zQQ1PV5NhzD1LJVXUmW6hW479JfZ5qWTnjxfSIz/XVA=";
+  npmDepsHash = "sha256-JCN64MOSp6sgaL8sDCTWY7rf4ekUJ6LFPW8/nYkrHpM=";
 
   __structuredAttrs = true;
 
