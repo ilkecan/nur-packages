@@ -17,7 +17,11 @@ buildNpmPackage (_finalAttrs: {
   dontNpmBuild = true;
 
   installPhase = ''
+    runHook preInstall
+
     mkdir $out
     cp -r . $out
+
+    runHook postInstall
   '';
 })
