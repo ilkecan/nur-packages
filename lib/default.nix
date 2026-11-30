@@ -135,7 +135,7 @@ in
                   importTree {
                     root = mkAbsolutePath root name;
                     depth = depth - 1;
-                    inherit normalizeNameFn importFn;
+                    inherit entryFilter importFn normalizeNameFn;
                   }
                 else
                   importFile name;
