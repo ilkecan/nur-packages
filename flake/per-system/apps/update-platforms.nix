@@ -4,12 +4,15 @@
   ...
 }:
 
+let
+  name = "update-platforms";
+in
 {
   perSystem =
     { pkgs, system, ... }:
     let
       program = pkgs.writeShellApplication {
-        name = "update-platforms";
+        inherit name;
 
         runtimeInputs = with pkgs; [ jq ];
 
@@ -19,13 +22,13 @@
           cd "$(git rev-parse --show-toplevel)"
           # `.#.` skips Nix's search in `packages`, whose names come from the
           # file this writes, so it works even when that file is invalid.
-          platforms=$(nix eval --json .#.apps.${system}.update-platforms.meta.byPackage | jq -S .)
+          platforms=$(nix eval --json .#.apps.${system}.${name}.meta.byPackage | jq -S .)
           printf '%s\n' "$platforms" > flake/platforms.json
         '';
       };
     in
     {
-      apps.update-platforms = {
+      apps.${name} = {
         program = lib.getExe program;
         meta = {
           description = "Regenerate flake/platforms.json";
