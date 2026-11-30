@@ -14,18 +14,18 @@
 
 buildNpmPackage (finalAttrs: {
   pname = "pokeclicker-desktop";
-  version = "1.2.0-unstable-2022-12-31";
+  version = "1.2.0-unstable-2026-08-31";
 
   src = fetchFromGitHub {
     owner = "RedSparr0w";
     repo = "Pokeclicker-desktop";
     # The release artifacts include two follow-up icon commits made after the
     # tag. Switch to using `tag` instead of `rev` after 1.2.1+.
-    rev = "0d35925a70241bb4b507ea2f606b37eb87d06220";
-    hash = "sha256-sGIH8E8yZNy9kcQSjWygF3PYykIPUrlfHQxdSTTP8SE=";
+    rev = "8536107f3f14626b04fb1fc80a4ebf2c1d7278ae";
+    hash = "sha256-/2FlT8bZDs65UfOr/hSazpKLY1JU/uK50xrBKSmz0ps=";
   };
 
-  npmDepsHash = "sha256-ElUydwCo1kxSBTVo9eFBWkDHbfnqLA9VoMBX1BKVLaI=";
+  npmDepsHash = "sha256-wSpH0XbYNfdiZVOb7/z8Jk7f95RuK2e8y4SSWwT1qhI=";
 
   __structuredAttrs = true;
 

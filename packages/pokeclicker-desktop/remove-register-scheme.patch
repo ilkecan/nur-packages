@@ -1,6 +1,6 @@
 --- a/package-lock.json
 +++ b/package-lock.json
-@@ -1086,9 +1086,6 @@
+@@ -1173,9 +1173,6 @@
        "dependencies": {
          "node-fetch": "^2.6.1",
          "ws": "^7.3.1"
@@ -10,7 +10,7 @@
        }
      },
      "node_modules/dmg-builder": {
-@@ -2444,17 +2441,6 @@
+@@ -2481,17 +2478,6 @@
          "node": ">=12.0.0"
        }
      },
@@ -28,7 +28,7 @@
      "node_modules/require-directory": {
        "version": "2.1.1",
        "resolved": "https://registry.npmjs.org/require-directory/-/require-directory-2.1.1.tgz",
-@@ -3897,7 +3883,6 @@
+@@ -3976,7 +3962,6 @@
        "integrity": "sha512-HOvHpbq5STRZJjQIBzwoKnQ0jHplbEWFWlPDwXXKm/bILh4nzjcg7mNqll0UY7RsjFoaXA7e/oYb/4lvpda2zA==",
        "requires": {
          "node-fetch": "^2.6.1",
@@ -36,7 +36,7 @@
          "ws": "^7.3.1"
        }
      },
-@@ -4944,15 +4929,6 @@
+@@ -4947,15 +4932,6 @@
          "lazy-val": "^1.0.4"
        }
      },
