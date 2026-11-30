@@ -15,18 +15,18 @@
 
 buildNpmPackage (finalAttrs: {
   pname = "eez-studio";
-  version = "0.29.0-unstable-2026-08-29";
+  version = "0.29.0-unstable-2026-11-30";
 
   src = fetchFromGitHub {
     owner = "eez-open";
     repo = "studio";
     # There isn't any release that include the fixes to support electron_43.
     # Switch to using `tag` instead of `rev` after 0.29.1+.
-    rev = "453b39c13ea4ca5914c3901af5b518077fa75fde";
-    hash = "sha256-QB50e4aIb2O/gw5YBftvFLNs4snVoy3WHx4fd34xOkQ=";
+    rev = "eea03ccfbac7e528c4c25a19a34586ce759a6d29";
+    hash = "sha256-nRGhIxGlVODbl19PlIVnUmyW2sij0oph06etUuHOd4Y=";
   };
 
-  npmDepsHash = "sha256-bKVb41kpx/5J28pgsqpD1ET6yYxYAzPbTwFq2hhuhuo=";
+  npmDepsHash = "sha256-q1zJIJ97pAroUiewEySnqy0ytLT6KPMv+BytBr3HkEg=";
 
   # https://github.com/NixOS/nixpkgs/pull/547948
   # __structuredAttrs = true;
@@ -60,7 +60,7 @@ buildNpmPackage (finalAttrs: {
 
   postPatch = ''
     # Workaround for https://github.com/electron/electron/issues/31121
-    substituteInPlace packages/project-editor/flow/expression/parser.ts \
+    substituteInPlace packages/project-editor/eez-gui-lite/build.ts \
       --replace-fail 'process.resourcesPath!' "'$out/share/eez-studio/resources'"
     substituteInPlace packages/project-editor/lvgl/build.ts \
       --replace-fail 'process.resourcesPath!' "'$out/share/eez-studio/resources'"
