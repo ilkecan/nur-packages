@@ -66,6 +66,7 @@ buildNpmPackage (finalAttrs: {
     runHook postInstall
   '';
 
+  # Upstream ships no desktop entry
   desktopItems = [
     (makeDesktopItem {
       name = finalAttrs.pname;
