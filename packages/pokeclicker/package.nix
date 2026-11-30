@@ -82,8 +82,9 @@ buildNpmPackage (finalAttrs: {
   passthru.updateScript = nix-update-script { };
 
   meta = {
-    description = "The new and improved version of the popular idle/incremental PokéClicker";
+    description = "Idle/incremental Pokémon game";
     homepage = "https://pokeclicker.com/";
+    changelog = "https://github.com/pokeclicker/pokeclicker/releases/tag/${finalAttrs.src.tag}";
     license =
       with lib.licenses;
       AND [
