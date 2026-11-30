@@ -6,6 +6,8 @@
 }:
 
 let
+  name = "health-check";
+
   upstreamStatus = lib.importTOML "${self}/upstream-status.toml";
 
   pkgNames = lib.attrNames (lib.readDir "${self}/packages");
@@ -30,7 +32,7 @@ in
   perSystem =
     { pkgs, ... }:
     {
-      checks.health-check = pkgs.runCommand "health-check" { } (
+      checks.${name} = pkgs.runCommand name { } (
         assert lib.assertMsg (missingFromToml == [ ]) ''
           Missing `upstream-status.toml` entries for: ${lib.concatStringsSep ", " missingFromToml}
           Add a (possibly empty) `[name]` section for each directory under `./packages`.

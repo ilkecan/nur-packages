@@ -4,6 +4,9 @@
   ...
 }:
 
+let
+  name = "platforms";
+in
 {
   perSystem =
     { pkgs, system, ... }:
@@ -20,7 +23,7 @@
       ) (lib.attrNames (expected // actual));
     in
     {
-      checks.platforms = pkgs.runCommand "platforms" { } (
+      checks.${name} = pkgs.runCommand name { } (
         assert lib.assertMsg (stale == [ ]) ''
           `flake/platforms.json` is out of date for ${system}: ${lib.concatStringsSep ", " stale}
           Run `nix run .#update-platforms`.
