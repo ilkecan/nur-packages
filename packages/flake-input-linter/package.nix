@@ -48,7 +48,7 @@ rustPlatform.buildRustPackage (_finalAttrs: {
   };
 
   meta = {
-    description = "Stupid simple utility for linting your flake inputs";
+    description = "Linter that finds duplicate and outdated inputs in flake.lock files";
     homepage = "https://github.com/NotAShelf/flint";
     license = lib.licenses.mpl20;
     mainProgram = "flint";
