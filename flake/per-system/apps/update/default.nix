@@ -21,8 +21,11 @@
           cd "$(git rev-parse --show-toplevel)"
 
           # Pin `<nixpkgs>` for `packages-json.nix`, `shell.nix` and the
-          # `default.nix` that update scripts evaluate.
-          export NIX_PATH=nixpkgs=${inputs.nixpkgs}
+          # `default.nix` that update scripts evaluate. Also ignore the user's
+          # overlays and config, which would otherwise be picked up from
+          # `~/.config/nixpkgs`.
+          export NIX_PATH=nixpkgs=${inputs.nixpkgs}:nixpkgs-overlays=${pkgs.emptyDirectory}
+          export NIXPKGS_CONFIG=${pkgs.writeText "config.nix" "{ }"}
 
           packages_json=$(nix-build --no-out-link ${./packages-json.nix} --argstr root "$PWD" --argstr attrs "$*")
 
