@@ -4,12 +4,15 @@
   ...
 }:
 
+let
+  name = "update";
+in
 {
   perSystem =
     { pkgs, ... }:
     let
       program = pkgs.writeShellApplication {
-        name = "update";
+        inherit name;
 
         runtimeInputs = with pkgs; [
           git
@@ -37,7 +40,7 @@
       };
     in
     {
-      apps.update = {
+      apps.${name} = {
         program = lib.getExe program;
         meta.description = "Run the update scripts of this repository's packages";
       };

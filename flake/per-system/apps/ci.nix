@@ -3,12 +3,15 @@
   ...
 }:
 
+let
+  name = "ci";
+in
 {
   perSystem =
     { pkgs, ... }:
     let
       program = pkgs.writeShellApplication {
-        name = "ci";
+        inherit name;
 
         runtimeInputs = with pkgs; [ nix-fast-build ];
 
@@ -19,7 +22,7 @@
       };
     in
     {
-      apps.ci = {
+      apps.${name} = {
         program = lib.getExe program;
         meta.description = "CI check using nix-fast-build";
       };
