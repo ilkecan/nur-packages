@@ -1,4 +1,5 @@
 {
+  lib,
   ...
 }:
 
@@ -6,8 +7,14 @@
   perSystem =
     { config, ... }:
     {
-      # Skips the `platforms` hook, which cannot evaluate the flake in the
-      # sandbox. The `platforms` check verifies the generated file instead.
-      checks.pre-commit = config.pre-commit.settings.run.overrideAttrs { env.SKIP = "platforms"; };
+      # Skips the hooks that run Nix, which is not available in the build
+      # sandbox. The checks with the same names verify their files during
+      # evaluation instead.
+      checks.pre-commit = config.pre-commit.settings.run.overrideAttrs {
+        env.SKIP = lib.concatStringsSep "," [
+          "dev-nixpkgs"
+          "platforms"
+        ];
+      };
     };
 }
