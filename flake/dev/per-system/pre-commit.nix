@@ -15,13 +15,28 @@ in
     { config, pkgs, ... }:
     {
       pre-commit = {
-        # Replaced by `checks.pre-commit`, which skips the `platforms` hook.
+        # Replaced by `checks.pre-commit`, which skips the hooks that run Nix.
         check.enable = false;
         settings = {
           package = pkgs.prek;
           hooks = {
             comrak.enable = true;
             deadnix.enable = true;
+            dev-nixpkgs = {
+              enable = true;
+              entry = config.apps.sync-dev-nixpkgs.program;
+              pass_filenames = false;
+              # The inputs and generator of `flake/dev/flake.lock`, plus the
+              # file itself so that hand edits of its `nixpkgs` entry get
+              # reverted.
+              files = "^(${
+                lib.concatStringsSep "|" [
+                  "flake\\.lock"
+                  "flake/dev/flake\\.(lock|nix)"
+                  "flake/dev/per-system/apps/sync-dev-nixpkgs\\.nix"
+                ]
+              })$";
+            };
             flint = {
               enable = true;
               # Reuses this flake's evaluation of the package.

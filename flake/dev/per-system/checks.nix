@@ -9,6 +9,7 @@ let
 in
 {
   imports = [
+    ./checks/dev-nixpkgs.nix
     ./checks/health-check.nix
     ./checks/platforms.nix
     ./checks/pre-commit.nix
