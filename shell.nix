@@ -1,4 +1,4 @@
-# Not a development shell (see `flake/per-system/dev-shells.nix`). It exists
+# Not a dev shell (see `flake/dev/per-system/dev-shells.nix`). It exists
 # because `nix run .#update` uses nixpkgs's `maintainers/scripts/update.py`,
 # which runs every update script inside `nix-shell <repo-root>/shell.nix`.
 #

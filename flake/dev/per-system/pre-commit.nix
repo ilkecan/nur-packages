@@ -4,7 +4,7 @@
 }:
 
 let
-  flakeModules = (import ../../modules).flake;
+  flakeModules = (import ../../../modules).flake;
 in
 {
   imports = [
@@ -41,7 +41,7 @@ in
                   "flake\\.lock"
                   "flake/platforms\\.(json|nix)"
                   "flake/systems\\.nix"
-                  "flake/per-system/apps/update-platforms\\.nix"
+                  "flake/dev/per-system/apps/update-platforms\\.nix"
                   "packages/[^/]+/package\\.nix"
                 ]
               })$";
