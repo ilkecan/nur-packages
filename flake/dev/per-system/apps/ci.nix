@@ -13,7 +13,10 @@ in
       program = pkgs.writeShellApplication {
         inherit name;
 
-        runtimeInputs = with pkgs; [ nix-fast-build ];
+        runtimeInputs = with pkgs; [
+          cachix
+          nix-fast-build
+        ];
 
         text = ''
           # `--impure` is needed for `NIXPKGS_ALLOW_UNFREE=1`
