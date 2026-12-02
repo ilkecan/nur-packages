@@ -5,6 +5,7 @@
 {
   imports = [
     ./apps/ci.nix
+    ./apps/nur-eval.nix
     ./apps/sync-dev-nixpkgs.nix
     ./apps/update
     ./apps/update-inputs.nix
