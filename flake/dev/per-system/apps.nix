@@ -4,6 +4,7 @@
 
 {
   imports = [
+    ./apps/build-checks.nix
     ./apps/ci.nix
     ./apps/nur-eval.nix
     ./apps/sync-dev-nixpkgs.nix
