@@ -15,7 +15,7 @@ in
 
         text = ''
           ${config.apps.nur-eval.program}
-          ${config.apps.build-checks.program}
+          ${config.apps.nix-fast-build.program}
         '';
       };
     in
