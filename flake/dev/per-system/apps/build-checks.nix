@@ -35,8 +35,7 @@ in
           # Append instead of replacing a `NIX_CONFIG` from the environment.
           export NIX_CONFIG="''${NIX_CONFIG:-}"$'\n'${lib.escapeShellArg nixConfig}
 
-          # `--impure` is needed for `NIXPKGS_ALLOW_UNFREE=1`
-          NIXPKGS_ALLOW_UNFREE=1 nix-fast-build --impure --no-nom --skip-cached --cachix-cache ilkecan "$@"
+          nix-fast-build --no-nom --skip-cached --cachix-cache ilkecan "$@"
         '';
       };
     in
