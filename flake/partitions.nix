@@ -1,4 +1,5 @@
 {
+  config,
   inputs,
   lib,
   ...
@@ -13,10 +14,12 @@
 
   partitions.dev = {
     extraInputsFlake = ./dev;
-    # `./dev` declares `nixpkgs` only for its inputs to follow. Its copy is a
-    # separate value even at the same revision, so nixpkgs would be
-    # instantiated twice.
-    extraInputs.nixpkgs = lib.mkForce inputs.nixpkgs;
+    # `./dev` declares the inputs it shares with the main flake only for its
+    # own inputs to follow. The partition uses the main flake's copies instead,
+    # so that both evaluations see the same values. For example,
+    # `--override-input` then also reaches the partition, and outputs that both
+    # use are evaluated once.
+    extraInputs = lib.mapAttrs (name: _: lib.mkForce inputs.${name}) config.sharedInputs;
     module = ./dev;
   };
 }

@@ -12,8 +12,8 @@
       # evaluation instead.
       checks.pre-commit = config.pre-commit.settings.run.overrideAttrs {
         env.SKIP = lib.concatStringsSep "," [
-          "dev-nixpkgs"
           "platforms"
+          "shared-inputs"
         ];
       };
     };
