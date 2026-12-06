@@ -17,7 +17,7 @@ in
           cd "$(git rev-parse --show-toplevel)"
           nix flake update
           nix flake update --flake ./flake/dev
-          ${config.apps.sync-shared-inputs.program}
+          ${config.apps.sync-partitions-shared-inputs.program}
         '';
       };
     in

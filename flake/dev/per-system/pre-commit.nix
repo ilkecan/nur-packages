@@ -49,22 +49,7 @@ in
               # TODO: uncomment once git-hooks.nix has a967d66 (2026-11-25).
               # formatter = false;
             };
-            shared-inputs = {
-              enable = true;
-              entry = config.apps.sync-shared-inputs.program;
-              pass_filenames = false;
-              # The inputs and generator of `flake/dev/flake.lock`, plus the
-              # file itself so that hand edits of its shared entries get
-              # reverted.
-              files = "^(${
-                lib.concatStringsSep "|" [
-                  "flake\\.lock"
-                  "flake/dev/flake\\.(lock|nix)"
-                  "flake/shared-inputs\\.nix"
-                  "flake/dev/per-system/apps/sync-shared-inputs\\.nix"
-                ]
-              })$";
-            };
+            partitions-shared-inputs = config.sharedInputs.gitHook;
           };
         };
       };
