@@ -14,7 +14,8 @@ in
     { config, pkgs, ... }:
     {
       pre-commit = {
-        # Replaced by `checks.pre-commit`, which skips the hooks that run Nix.
+        # Replaced by `checks.check-pre-commit`, which skips the hooks that run
+        # Nix.
         check.enable = false;
         settings = {
           package = pkgs.prek;

@@ -5,8 +5,8 @@
 
 {
   imports = [
-    ./checks/health-check.nix
     ./checks/pre-commit.nix
+    ./checks/upstream-status.nix
   ];
 
   perSystem =
