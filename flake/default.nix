@@ -17,9 +17,9 @@
     ./home-modules.nix
     ./modules.nix
     ./nixos-modules.nix
+    ./package-platforms.nix
     ./partitions.nix
     ./per-system
-    ./platforms.nix
     ./systems.nix
   ];
 }

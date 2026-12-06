@@ -1,5 +1,4 @@
 {
-  lib,
   ...
 }:
 
@@ -30,25 +29,7 @@ in
             nil.enable = true;
             nixf-diagnose.enable = true;
             nixfmt.enable = true;
-            platforms = {
-              enable = true;
-              entry = config.apps.update-platforms.program;
-              pass_filenames = false;
-              # The generated file's inputs and generator, plus the file itself
-              # so that hand edits and merge conflicts get regenerated.
-              files = "^(${
-                lib.concatStringsSep "|" [
-                  "flake\\.lock"
-                  "flake/platforms\\.(json|nix)"
-                  "flake/systems\\.nix"
-                  "flake/dev/per-system/apps/update-platforms\\.nix"
-                  "packages/[^/]+/package\\.nix"
-                ]
-              })$";
-              raw.include_deleted = true;
-              # TODO: uncomment once git-hooks.nix has a967d66 (2026-11-25).
-              # formatter = false;
-            };
+            package-platforms = config.packagePlatforms.gitHook;
             partitions-shared-inputs = config.sharedInputs.gitHook;
           };
         };
