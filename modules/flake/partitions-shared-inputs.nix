@@ -8,8 +8,9 @@
 }:
 
 let
-  appName = "sync-partitions-shared-inputs";
-  checkName = "partitions-shared-inputs";
+  name = "partitions-shared-inputs";
+  appName = "sync-${name}";
+  checkName = "check-${name}";
   description = "Lock the inputs that partitions share with the main flake to the main flake's revisions";
 
   enabledPartitions = lib.filterAttrs (_: partition: partition.sharedInputs.enable) config.partitions;
@@ -210,7 +211,7 @@ in
         description = ''
           A git-hooks.nix hook that runs the app `${appName}`.
           Defined in every evaluation, including the partitions', if any partition enables `sharedInputs`.
-          Use it where git-hooks.nix is imported, for example as `pre-commit.settings.hooks.${checkName} = config.sharedInputs.gitHook`.
+          Use it where git-hooks.nix is imported, for example as `pre-commit.settings.hooks.${name} = config.sharedInputs.gitHook`.
         '';
       };
     };

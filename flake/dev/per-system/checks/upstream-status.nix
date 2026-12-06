@@ -6,7 +6,7 @@
 }:
 
 let
-  name = "health-check";
+  name = "check-upstream-status";
 
   upstreamStatus = lib.importTOML "${self}/upstream-status.toml";
 
