@@ -9,7 +9,6 @@
     ./apps/nur-eval.nix
     ./apps/update
     ./apps/update-inputs.nix
-    ./apps/update-platforms.nix
   ];
 
   perSystem =
