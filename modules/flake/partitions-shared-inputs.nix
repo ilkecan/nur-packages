@@ -176,23 +176,29 @@ let
   gitHookPerSystem =
     { config, ... }:
     {
-      sharedInputs.gitHook = lib.mapAttrs (_: lib.mkDefault) {
-        enable = true;
-        inherit description;
-        entry = config.apps.${appName}.program;
-        pass_filenames = false;
-        files = "^(${
-          lib.concatMapStringsSep "|" lib.escapeRegex (
-            [ "flake.lock" ]
-            ++ lib.concatLists (
-              lib.mapAttrsToList (name: partition: [
-                "${directory name partition}/flake.nix"
-                "${directory name partition}/flake.lock"
-              ]) enabledPartitions
+      sharedInputs.gitHook =
+        lib.mapAttrs (_: lib.mkDefault) {
+          enable = true;
+          inherit description;
+          entry = config.apps.${appName}.program;
+          pass_filenames = false;
+          files = "^(${
+            lib.concatMapStringsSep "|" lib.escapeRegex (
+              [ "flake.lock" ]
+              ++ lib.concatLists (
+                lib.mapAttrsToList (name: partition: [
+                  "${directory name partition}/flake.nix"
+                  "${directory name partition}/flake.lock"
+                ]) enabledPartitions
+              )
             )
-          )
-        })$";
-      };
+          })$";
+        }
+        # a967d66 (2026-11-25) added `formatterConfigFile` and the hooks'
+        # `formatter` option to git-hooks.nix.
+        // lib.optionalAttrs (config.pre-commit.settings or { } ? formatterConfigFile) {
+          formatter = lib.mkDefault false;
+        };
     };
 in
 {
