@@ -13,7 +13,7 @@
       checks.pre-commit = config.pre-commit.settings.run.overrideAttrs {
         env.SKIP = lib.concatStringsSep "," [
           "platforms"
-          "shared-inputs"
+          "partitions-shared-inputs"
         ];
       };
     };

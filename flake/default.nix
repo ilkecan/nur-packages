@@ -20,7 +20,6 @@
     ./partitions.nix
     ./per-system
     ./platforms.nix
-    ./shared-inputs.nix
     ./systems.nix
   ];
 }
