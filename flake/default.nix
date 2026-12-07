@@ -12,7 +12,6 @@
     inputs.flake-parts.flakeModules.partitions
 
     ./args.nix
-    ./dev-reuse-pkgs.nix
     ./flake-modules.nix
     ./home-modules.nix
     ./modules.nix
