@@ -8,10 +8,7 @@
 let
   cfg = config.programs.scopebuddy;
 
-  lib' = import ../../lib.nix {
-    inherit lib;
-    nixpkgs = pkgs.path;
-  };
+  lib' = import ../../lib.nix { inherit lib; };
 
   configOptions = {
     environment = lib.mkOption {

@@ -2,6 +2,10 @@
 
 Backwards-incompatible changes, by commit date. Later changes that make an entry outdated are listed too.
 
+## 2026-12-07
+
+- `lib.nixosUtils` has been replaced by `lib.mkNixosUtils`, a function that takes the path of nixpkgs. For example, replace `lib.nixosUtils.escapeSystemdExecArgs` with `(lib.mkNixosUtils pkgs.path).escapeSystemdExecArgs`.
+
 ## 2026-12-05
 
 - `lib.importTree` now applies `entryFilter` in subdirectories too. Before, it only applied to the entries of `root`.

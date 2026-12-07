@@ -1,7 +1,6 @@
 {
   lib',
   lib,
-  nixpkgs,
   ...
 }:
 
@@ -177,6 +176,8 @@ in
       in
       if firstChar == "/" then path' else root + "/${path'}";
 
+  mkNixosUtils = nixpkgs: import ./nixos-utils.nix { inherit lib nixpkgs; };
+
   resolveFlakeLockNodeName =
     lock:
     let
@@ -190,8 +191,6 @@ in
           ) lock.root inputSpec;
     in
     resolveNodeName;
-
-  nixosUtils = import ./nixos-utils.nix { inherit lib nixpkgs; };
 
   nurPackage =
     pkgs: name: pkgs.nur.repos.ilkecan.${name} or (import ../packages.nix { inherit pkgs; }).${name};
