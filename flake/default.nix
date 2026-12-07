@@ -14,6 +14,7 @@
     ./args.nix
     ./flake-modules.nix
     ./home-modules.nix
+    ./lib.nix
     ./modules.nix
     ./nixos-modules.nix
     ./package-platforms.nix
