@@ -3,15 +3,12 @@
   ...
 }:
 
+let
+  lib' = import ../../lib.nix { inherit lib; };
+in
 {
   perSystem =
     { config, pkgs, ... }:
-    let
-      lib' = import ../../lib.nix {
-        inherit lib;
-        nixpkgs = pkgs.path;
-      };
-    in
     {
       pre-commit.settings.hooks.flint = lib.mapAttrs (_: lib.mkDefault) {
         name = "flint";

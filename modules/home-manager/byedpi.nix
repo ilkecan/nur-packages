@@ -7,10 +7,8 @@
 
 let
   cfg = config.services.byedpi;
-  lib' = import ../../lib.nix {
-    inherit lib;
-    nixpkgs = pkgs.path;
-  };
+  lib' = import ../../lib.nix { inherit lib; };
+  nixosUtils = lib'.mkNixosUtils pkgs.path;
 in
 {
   meta.maintainers = with lib.maintainers; [ ilkecan ];
@@ -48,7 +46,7 @@ in
       };
 
       Service = {
-        ExecStart = lib'.nixosUtils.escapeSystemdExecArgs ([ (lib.getExe cfg.package) ] ++ cfg.extraArgs);
+        ExecStart = nixosUtils.escapeSystemdExecArgs ([ (lib.getExe cfg.package) ] ++ cfg.extraArgs);
         NoNewPrivileges = true;
         StandardError = "journal";
         StandardOutput = "null";
