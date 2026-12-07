@@ -56,8 +56,8 @@ let
         # evaluation leaves the file intact.
         text = ''
           cd "$(git rev-parse --show-toplevel)"
-          # `#.` skips Nix's search in `packages`, whose names can come from the
-          # file this writes, so it works even when that file is invalid.
+          # `#.` skips Nix's search in `packages`, whose names can come from
+          # the file this writes, so it works even when that file is invalid.
           platforms=$(nix eval --json .#.apps.${system}.${appName}.meta.byPackage | jq -S .)
           printf '%s\n' "$platforms" > ${lib.escapeShellArg file}
         '';
@@ -107,34 +107,21 @@ let
   gitHookPerSystem =
     { config, ... }:
     {
-      packagePlatforms.gitHook =
-        lib.mapAttrs (_: lib.mkDefault) {
-          enable = true;
-          inherit description;
-          entry = config.apps.${appName}.program;
-          pass_filenames = false;
-          # The generated file is included so that hand edits and merge
-          # conflicts get regenerated.
-          files = "^(${
-            lib.concatStringsSep "|" (
-              map lib.escapeRegex [
-                "flake.lock"
-                file
-              ]
-              ++ cfg.hookFiles
-            )
-          })$";
-        }
-        // {
-          # git-hooks.nix also defines `raw`. Its definition would replace this
-          # one if `mkDefault` wrapped all of `raw`.
-          raw.include_deleted = lib.mkDefault true;
-        }
-        # a967d66 (2026-11-25) added `formatterConfigFile` and the hooks'
-        # `formatter` option to git-hooks.nix.
-        // lib.optionalAttrs (config.pre-commit.settings or { } ? formatterConfigFile) {
-          formatter = lib.mkDefault false;
-        };
+      packagePlatforms.gitHook = lib'._internal.mkSyncGitHook {
+        inherit appName config description;
+        # The generated file is included so that hand edits and merge conflicts
+        # get regenerated.
+        files = "^(${
+          lib.concatStringsSep "|" (
+            map lib.escapeRegex [
+              "flake.lock"
+              file
+            ]
+            ++ cfg.hookFiles
+          )
+        })$";
+        includeDeleted = true;
+      };
     };
 in
 {
