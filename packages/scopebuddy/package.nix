@@ -47,9 +47,11 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
   # The SCB_AUTO_* display detection uses kscreen-doctor, gdctl, gnome-randr or
   # wlr-randr. kscreen-doctor and gdctl come with KDE Plasma and GNOME and are
-  # taken from PATH. gamescope, gnome-randr and wlr-randr are appended to PATH
-  # as fallbacks, so copies already in PATH take precedence, e.g. the
-  # capSysNice gamescope wrapper of the NixOS `programs.gamescope` module.
+  # taken from PATH.
+  #
+  # gamescope, gnome-randr and wlr-randr are appended to PATH as fallbacks, so
+  # copies already in PATH take precedence, e.g. the capSysNice gamescope
+  # wrapper of the NixOS `programs.gamescope` module.
   installPhase = ''
     runHook preInstall
 
