@@ -8,6 +8,8 @@
 }:
 
 let
+  lib' = import ../../lib.nix { inherit lib; };
+
   name = "partitions-shared-inputs";
   appName = "sync-${name}";
   checkName = "check-${name}";
@@ -31,17 +33,11 @@ let
     file:
     let
       lock = lib.importJSON file;
-      # An input declared with `follows` is locked as the path of input names
-      # that leads to its node from the root.
-      resolve =
-        ref:
-        if lib.isList ref then
-          lib.foldl' (node: name: resolve lock.nodes.${node}.inputs.${name}) lock.root ref
-        else
-          ref;
+      resolve = lib'.resolveFlakeLockNodeName lock;
     in
     lib.mapAttrs (_: ref: {
       node = lock.nodes.${resolve ref};
+      # An input declared with `follows` is locked as a list of input names.
       follows = lib.isList ref;
     }) lock.nodes.${lock.root}.inputs;
 
