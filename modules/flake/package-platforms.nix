@@ -9,20 +9,20 @@
 }:
 
 let
+  lib' = import ../../lib.nix { inherit lib; };
+
   name = "package-platforms";
   appName = "sync-${name}";
   checkName = "check-${name}";
 
   cfg = config.packagePlatforms;
 
-  # The generated file, relative to the flake's root.
-  file =
-    # The app and the hook assume that the flake is at the root of the git
-    # repository.
-    assert lib.assertMsg (
-      self.outPath == self.sourceInfo.outPath
-    ) "`packagePlatforms.enable` requires the flake to be at the root of its git repository.";
-    lib.removePrefix "${self}/" (toString cfg.file);
+  # The generated file, relative to the flake's root. The app and the hook
+  # assume that the flake is at the root of the git repository.
+  file = lib'._internal.gitRootRelativePath {
+    flake = self;
+    option = "packagePlatforms.enable";
+  } cfg.file;
 
   description = "Regenerate ${file}";
 
