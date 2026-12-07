@@ -21,6 +21,7 @@ pr = "https://github.com/NixOS/nixpkgs/pull/491823"
 pr = "https://github.com/NixOS/nixpkgs/pull/545651"
 
 [scopebuddy]
+pr = "https://github.com/NixOS/nixpkgs/pull/598984"
 
 [wl-find-cursor]
 pr = "https://github.com/NixOS/nixpkgs/pull/504085"
