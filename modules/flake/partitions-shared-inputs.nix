@@ -92,10 +92,10 @@ let
             partition = partitionLock.${name}.node;
           }) (lib.intersectAttrs partitionLock mainLock);
 
-        # The partition uses the main flake's copies of the shared inputs, so
-        # that both evaluations see the same values. For example,
-        # `--override-input` also reaches the partition's `inputs`, and outputs
-        # of these inputs that both sides use are evaluated once.
+        # The partition uses the shared inputs from the main flake, so that
+        # both evaluations see the same values. For example, `--override-input`
+        # also reaches the partition's `inputs`, and outputs of these inputs
+        # that both sides use are evaluated once.
         #
         # `mkForce` because flake-parts defines `extraInputs` from
         # `extraInputsFlake` at normal priority.
