@@ -22,6 +22,9 @@ in
     extraInputsFlake = ./dev;
     module = ./dev;
 
+    # The inputs of `dev/flake.nix` can't follow the main flake's, so some are
+    # declared in both flakes. This keeps their revisions in sync and makes the
+    # partition use the ones from the main flake.
     sharedInputs.enable = true;
 
     # The partition normally instantiates its own nixpkgs, because the main
