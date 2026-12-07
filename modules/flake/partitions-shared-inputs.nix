@@ -18,16 +18,17 @@ let
   enabledPartitions = lib.filterAttrs (_: partition: partition.sharedInputs.enable) config.partitions;
   enabled = enabledPartitions != { };
 
-  # The partition's flake directory, relative to the main flake's root.
+  # The partition's flake directory, relative to the main flake's root. The app
+  # and the hook assume that the main flake is at the root of the git
+  # repository.
   directory =
     name: partition:
-    # The app and the hook assume that the main flake is at the root of the git
-    # repository.
-    assert lib.assertMsg (self.outPath == self.sourceInfo.outPath)
-      "`partitions.${name}.sharedInputs.enable` requires the main flake to be at the root of its git repository.";
     assert lib.assertMsg (lib.isPath partition.extraInputsFlake)
       "`partitions.${name}.sharedInputs.enable` requires `partitions.${name}.extraInputsFlake` to be a path.";
-    lib.removePrefix "${self}/" (toString partition.extraInputsFlake);
+    lib'._internal.gitRootRelativePath {
+      flake = self;
+      option = "partitions.${name}.sharedInputs.enable";
+    } partition.extraInputsFlake;
 
   rootInputs =
     file:
