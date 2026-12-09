@@ -31,7 +31,6 @@ in
             nixf-diagnose.enable = true;
             nixfmt.enable = true;
             package-platforms = config.packagePlatforms.gitHook;
-            partitions-shared-inputs = config.sharedInputs.gitHook;
           };
         };
       };

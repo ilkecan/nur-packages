@@ -1,4 +1,5 @@
 {
+  inputs,
   lib,
   ...
 }:
@@ -8,7 +9,7 @@ let
 in
 {
   imports = [
-    flakeModules.partitions-shared-inputs
+    flakeModules.partitions-extra-inputs-from
     flakeModules.partitions-shared-per-system
   ];
 
@@ -19,13 +20,16 @@ in
   };
 
   partitions.dev = {
-    extraInputsFlake = ./dev;
     module = ./dev;
 
-    # The inputs of `dev/flake.nix` can't follow the main flake's, so some are
-    # declared in both flakes. This keeps their revisions in sync and makes the
-    # partition use the ones from the main flake.
-    sharedInputs.enable = true;
+    extraInputsFrom = {
+      flake = ./dev;
+      # The inputs of `dev/flake.nix` can't follow the main flake's, so some
+      # are declared in both flakes. We override the shared inputs here to
+      # prevent duplicate evaluation and make sure both sides use the same
+      # revisions.
+      overrides = { inherit (inputs) nixpkgs; };
+    };
 
     # The partition normally instantiates its own nixpkgs, because the main
     # flake's `pkgs` reject unfree packages. But `NIXPKGS_ALLOW_UNFREE=1` in

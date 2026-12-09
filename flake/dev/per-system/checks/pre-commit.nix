@@ -17,7 +17,6 @@ in
         inherit name;
         env.SKIP = lib.concatStringsSep "," [
           "package-platforms"
-          "partitions-shared-inputs"
         ];
       };
     };
