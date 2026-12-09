@@ -60,6 +60,29 @@ in
     in
     f args;
 
+  callFlake =
+    {
+      inputs,
+      outPath,
+      sourceInfo,
+    }:
+    let
+      outputs = (import (outPath + "/flake.nix")).outputs (inputs // { inherit self; });
+      self =
+        outputs
+        // sourceInfo
+        // {
+          inherit
+            inputs
+            outPath
+            outputs
+            sourceInfo
+            ;
+          _type = "flake";
+        };
+    in
+    self;
+
   callPackage' = pkgs: fn: pkgs.callPackage fn { };
 
   flakeInputStorePath =
