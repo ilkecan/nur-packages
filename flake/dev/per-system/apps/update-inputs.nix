@@ -8,7 +8,7 @@ let
 in
 {
   perSystem =
-    { config, pkgs, ... }:
+    { pkgs, ... }:
     let
       program = pkgs.writeShellApplication {
         inherit name;
@@ -17,7 +17,6 @@ in
           cd "$(git rev-parse --show-toplevel)"
           nix flake update
           nix flake update --flake ./flake/dev
-          ${config.apps.sync-partitions-shared-inputs.program}
         '';
       };
     in

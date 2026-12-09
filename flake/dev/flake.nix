@@ -2,7 +2,6 @@
   description = "Inputs for the dev partition of ilkecan's NUR repository";
 
   inputs = {
-    # Locked to the revision from the main flake.
     nixpkgs.url = "nixpkgs-unstable";
 
     git-hooks = {
