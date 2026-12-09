@@ -5,6 +5,8 @@
 }:
 
 let
+  lib' = import ../../lib.nix { inherit lib; };
+
   # Returns the inputs of `flake`. This reimplements
   # https://github.com/NixOS/nix/blob/master/src/libflake/call-flake.nix with
   # support for overriding inputs with flake values.
@@ -76,26 +78,17 @@ let
             lib.mapAttrs (_: resolveInput) (node.inputs or { })
             // lib.optionalAttrs isRoot (lib.mapAttrs (_: toNode) overrides);
           inputs = lib.mapAttrs (_: input: input.result) inputNodes;
-          outputs = (import (outPath + "/flake.nix")).outputs (inputs // { self = flakeResult; });
-          flakeResult =
-            outputs
-            // sourceInfo
-            // {
-              inherit
-                inputs
-                outPath
-                outputs
-                sourceInfo
-                ;
-              _type = "flake";
-            };
         in
         {
           inherit inputNodes;
-          result = if node.flake or true then flakeResult else sourceInfo // { inherit outPath sourceInfo; };
+          result =
+            if node.flake or true then
+              lib'.callFlake { inherit inputs outPath sourceInfo; }
+            else
+              sourceInfo // { inherit outPath sourceInfo; };
 
           # Also expose these at top-level to make them accessible without
-          # evaluating `outputs`.
+          # evaluating the flake's `outputs`.
 
           # `loadInputs` reads `inputs` of the root.
           inherit inputs;
