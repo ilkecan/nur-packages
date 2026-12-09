@@ -9,20 +9,20 @@
 }:
 
 let
-  lib' = import ../../lib.nix { inherit lib; };
-
   name = "package-platforms";
   appName = "sync-${name}";
   checkName = "check-${name}";
 
   cfg = config.packagePlatforms;
 
-  # The generated file, relative to the flake's root. The app and the hook
-  # assume that the flake is at the root of the git repository.
-  file = lib'._internal.gitRootRelativePath {
-    flake = self;
-    option = "packagePlatforms.enable";
-  } cfg.file;
+  # The generated file, relative to the flake's root.
+  file =
+    # The app and the hook assume that the flake is at the root of the git
+    # repository.
+    assert lib.assertMsg (
+      self.outPath == self.sourceInfo.outPath
+    ) "`packagePlatforms.enable` requires the flake to be at the root of its git repository.";
+    lib.removePrefix "${self}/" (toString cfg.file);
 
   description = "Regenerate ${file}";
 
@@ -107,21 +107,34 @@ let
   gitHookPerSystem =
     { config, ... }:
     {
-      packagePlatforms.gitHook = lib'._internal.mkSyncGitHook {
-        inherit appName config description;
-        # The generated file is included so that hand edits and merge conflicts
-        # get regenerated.
-        files = "^(${
-          lib.concatStringsSep "|" (
-            map lib.escapeRegex [
-              "flake.lock"
-              file
-            ]
-            ++ cfg.hookFiles
-          )
-        })$";
-        includeDeleted = true;
-      };
+      packagePlatforms.gitHook =
+        lib.mapAttrs (_: lib.mkDefault) {
+          enable = true;
+          inherit description;
+          entry = config.apps.${appName}.program;
+          pass_filenames = false;
+          # The generated file is included so that hand edits and merge
+          # conflicts get regenerated.
+          files = "^(${
+            lib.concatStringsSep "|" (
+              map lib.escapeRegex [
+                "flake.lock"
+                file
+              ]
+              ++ cfg.hookFiles
+            )
+          })$";
+        }
+        // {
+          # git-hooks.nix also defines `raw`. Its definition would replace this
+          # one if `mkDefault` wrapped all of `raw`.
+          raw.include_deleted = lib.mkDefault true;
+        }
+        # a967d66 (2026-11-25) added `formatterConfigFile` and the hooks'
+        # `formatter` option to git-hooks.nix.
+        // lib.optionalAttrs (config.pre-commit.settings or { } ? formatterConfigFile) {
+          formatter = lib.mkDefault false;
+        };
     };
 in
 {

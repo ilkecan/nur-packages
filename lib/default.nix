@@ -49,7 +49,7 @@ in
 
   INFINITY = 1.0e308 * 2;
 
-  _internal = import ./_internal.nix { inherit lib; };
+  _internal = import ./_internal.nix;
 
   callExpression =
     pkgs: fn:
