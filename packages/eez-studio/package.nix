@@ -15,15 +15,15 @@
 
 buildNpmPackage (finalAttrs: {
   pname = "eez-studio";
-  version = "0.29.0-unstable-2026-11-30";
+  version = "0.29.0-unstable-2026-12-09";
 
   src = fetchFromGitHub {
     owner = "eez-open";
     repo = "studio";
     # There isn't any release that include the fixes to support electron_43.
     # Switch to using `tag` instead of `rev` after 0.29.1+.
-    rev = "eea03ccfbac7e528c4c25a19a34586ce759a6d29";
-    hash = "sha256-nRGhIxGlVODbl19PlIVnUmyW2sij0oph06etUuHOd4Y=";
+    rev = "a77ebfcf5c689b53b05359e300bf1cdb64dbc42e";
+    hash = "sha256-7BiI4TW38XZu+qijzNKt1sqvEQCHBUz0OtIEgTUhM68=";
   };
 
   npmDepsHash = "sha256-q1zJIJ97pAroUiewEySnqy0ytLT6KPMv+BytBr3HkEg=";
