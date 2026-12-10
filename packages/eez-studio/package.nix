@@ -28,8 +28,7 @@ buildNpmPackage (finalAttrs: {
 
   npmDepsHash = "sha256-q1zJIJ97pAroUiewEySnqy0ytLT6KPMv+BytBr3HkEg=";
 
-  # https://github.com/NixOS/nixpkgs/pull/547948
-  # __structuredAttrs = true;
+  __structuredAttrs = true;
 
   env = {
     ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
@@ -59,6 +58,13 @@ buildNpmPackage (finalAttrs: {
   buildInputs = [
     udev
   ];
+
+  # npm prepares the Git dependency `lv_font_conv` in a shell that sources
+  # `$stdenv/setup`, but structured attributes do not export `stdenv`.
+  # TODO: remove once https://github.com/NixOS/nixpkgs/pull/547948 is merged.
+  prePatch = ''
+    export stdenv
+  '';
 
   postPatch = ''
     # Workaround for https://github.com/electron/electron/issues/31121
