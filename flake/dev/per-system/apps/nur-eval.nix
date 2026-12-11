@@ -14,16 +14,14 @@ in
     let
       # The same call as in NUR's `ci/flake.nix`, but with our `pkgs`.
       # `packages.nur` would instantiate a second `pkgs`.
-      nur = pkgs.python3.pkgs.callPackage "${inputs.nur}/nur.nix" { };
+      nur = pkgs.python3.pkgs.callPackage "${inputs.nur}/ci/nur.nix" { };
 
       program = pkgs.writeShellApplication {
         inherit name;
 
         text = ''
-          # NUR's CLI looks for `lib/evalRepo.nix` upward from the working
-          # directory. The file is at the root of NUR's source, outside the
-          # `ci` directory that the input points to.
-          cd ${inputs.nur.sourceInfo}
+          # Run inside NUR's source because the CLI looks for `lib/evalRepo.nix`.
+          cd ${inputs.nur}
           NIX_PATH=nixpkgs=${inputs.nixpkgs} exec ${lib.getExe' nur "nur"} eval ${self}
         '';
       };

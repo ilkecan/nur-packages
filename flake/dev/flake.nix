@@ -9,8 +9,8 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nur = {
-      url = "flake:nur?dir=ci";
-      inputs.nixpkgs.follows = "nixpkgs";
+      url = "nur";
+      flake = false;
     };
   };
 
