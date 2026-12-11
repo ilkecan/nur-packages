@@ -6,6 +6,8 @@
 {
   imports = [
     ./checks/pre-commit.nix
+    ./checks/strict-deps.nix
+    ./checks/structured-attrs.nix
     ./checks/upstream-status.nix
   ];
 
