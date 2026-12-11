@@ -81,6 +81,9 @@ stdenv.mkDerivation (finalAttrs: {
     )
   '';
 
+  # nixpkgs-update: no auto update
+  passthru.updateScript = ./update.nu;
+
   meta = {
     description = "Desktop application for creation of adaptive audio";
     homepage = "https://www.fmod.com";
