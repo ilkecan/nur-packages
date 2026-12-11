@@ -23,12 +23,12 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "fmodstudio";
-  version = "2.03.14";
+  version = "2.03.16";
 
   src = requireFile {
     url = "https://www.fmod.com/download#fmodstudio";
     name = "fmodstudio${lib.replaceString "." "" finalAttrs.version}${debSystem}-installer.deb";
-    hash = "sha256-nmqJMxQj0/ups9bGWpGDYYoXIo2MRw//t3jm1QKcTTw=";
+    hash = "sha256-ZOowNGS9Tp+Zr/alj3Gvu2TmqATSgyC7YkGXGzUFhiM=";
   };
 
   __structuredAttrs = true;
