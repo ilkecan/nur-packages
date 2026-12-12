@@ -6,6 +6,7 @@
   qt6,
   wrapGAppsHook3,
   requireFile,
+  runCommand,
   icu56,
   libopus,
 }:
@@ -69,8 +70,30 @@ stdenv.mkDerivation (finalAttrs: {
     qtWrapperArgs+=("''${gappsWrapperArgs[@]}")
   '';
 
-  # nixpkgs-update: no auto update
-  passthru.updateScript = ./update.nu;
+  passthru = {
+    # A fresh project has no encoding cache, so the build logs a harmless
+    # "FSBank error (7)" for every cache lookup in .cache/fsbcache.
+    tests.build-example-banks =
+      runCommand "fmodstudio-build-example-banks"
+        {
+          nativeBuildInputs = [ finalAttrs.finalPackage ];
+        }
+        ''
+          export HOME=$(mktemp -d) QT_QPA_PLATFORM=minimal
+          fmodstudiocl -unpack examples ${finalAttrs.finalPackage}/share/fmodstudio/examples/Examples.fspackage
+          fmodstudiocl -build -ignore-warnings examples/Examples/Examples.fspro
+
+          # Switch the encoding format from Vorbis (3) to Opus (5).
+          substituteInPlace examples/Examples/Metadata/EncodingSetting/*.xml \
+            --replace-fail '<value>3</value>' '<value>5</value>'
+          fmodstudiocl -build -ignore-warnings examples/Examples/Examples.fspro
+
+          touch $out
+        '';
+
+    # nixpkgs-update: no auto update
+    updateScript = ./update.nu;
+  };
 
   meta = {
     description = "Desktop application for creation of adaptive audio";
