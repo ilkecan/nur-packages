@@ -4,8 +4,6 @@
   callPackage,
   autoPatchelfHook,
   dpkg,
-  kdePackages,
-  libgcc,
   qt6,
   wrapGAppsHook3,
   requireFile,
@@ -13,12 +11,6 @@
 }:
 
 let
-  debSystem =
-    {
-      x86_64-linux = "linux64";
-    }
-    .${stdenv.hostPlatform.system} or (throw "Unsupported system ${stdenv.hostPlatform.system}");
-
   deepbindShimHook = callPackage ./deepbind-shim-hook.nix { };
 in
 stdenv.mkDerivation (finalAttrs: {
@@ -27,7 +19,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   src = requireFile {
     url = "https://www.fmod.com/download#fmodstudio";
-    name = "fmodstudio${lib.replaceString "." "" finalAttrs.version}${debSystem}-installer.deb";
+    name = "fmodstudio${lib.replaceString "." "" finalAttrs.version}linux64-installer.deb";
     hash = "sha256-ZOowNGS9Tp+Zr/alj3Gvu2TmqATSgyC7YkGXGzUFhiM=";
   };
 
@@ -39,13 +31,13 @@ stdenv.mkDerivation (finalAttrs: {
     deepbindShimHook
     dpkg
     qt6.wrapQtAppsHook
-    wrapGAppsHook3
+    wrapGAppsHook3 # GSettings schemas for GTK file dialogs (Qt's GTK theme)
   ];
 
   buildInputs = [
-    kdePackages.qtbase
-    kdePackages.qtwebengine
-    libgcc.lib
+    qt6.qtbase
+    qt6.qtwebengine
+    (lib.getLib stdenv.cc.cc)
     icu56
   ];
 
@@ -86,7 +78,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   meta = {
     description = "Desktop application for creation of adaptive audio";
-    homepage = "https://www.fmod.com";
+    homepage = "https://www.fmod.com/studio";
     changelog = "https://www.fmod.com/docs/${lib.versions.majorMinor finalAttrs.version}/studio/welcome-to-fmod-studio-revision-history.html";
     license = lib.licenses.unfree;
     platforms = [ "x86_64-linux" ];
