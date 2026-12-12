@@ -8,6 +8,10 @@
       url = "git-hooks";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    nixpkgs-vet = {
+      url = "github:NixOS/nixpkgs-vet";
+      flake = false;
+    };
     nur = {
       url = "nur";
       flake = false;

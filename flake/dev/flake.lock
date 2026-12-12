@@ -49,6 +49,22 @@
         "type": "indirect"
       }
     },
+    "nixpkgs-vet": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796088661,
+        "narHash": "sha256-/KL952Ese3k/GbBxE++C2KUBnSragD8TqF2EoLWDcUM=",
+        "owner": "NixOS",
+        "repo": "nixpkgs-vet",
+        "rev": "18fbe27a577f219419b1c51059f02329a06841a5",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "repo": "nixpkgs-vet",
+        "type": "github"
+      }
+    },
     "nur": {
       "flake": false,
       "locked": {
@@ -68,6 +84,7 @@
       "inputs": {
         "git-hooks": "git-hooks",
         "nixpkgs": "nixpkgs",
+        "nixpkgs-vet": "nixpkgs-vet",
         "nur": "nur"
       }
     }
