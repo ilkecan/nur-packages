@@ -2,19 +2,20 @@
 #!nix-shell -i nu -p nushell
 
 # Skip releases labelled "Early Access" on https://www.fmod.com/download.
-const early_access_versions = ["2.04.01"]
+const early_access_versions = [
+  "2.04.01"
+]
 
-# FMOD pads minor and patch versions with zeros, which `into semver` rejects.
-def to-semver []: string -> any {
-  split row "." | into int | str join "." | into semver
+def parse-version []: string -> record<major: int, minor: int, patch: int> {
+  split row "." | into int | {major: $in.0, minor: $in.1, patch: $in.2}
 }
 
 def is-newer [version: string, than: string]: nothing -> bool {
-  ($version | to-semver) > ($than | to-semver)
+  $version != $than and ([$than $version] | latest) == $version
 }
 
 def latest []: list<string> -> oneof<string, nothing> {
-  sort-by {|version| $version | to-semver } | last
+  sort-by {|version| $version | parse-version | values } | last
 }
 
 def major-minor [major: int, minor: int]: nothing -> string {
@@ -22,7 +23,8 @@ def major-minor [major: int, minor: int]: nothing -> string {
 }
 
 def latest-release [major_minor: string, --optional]: nothing -> oneof<string, nothing> {
-  # www.fmod.com renders the same page with JavaScript.
+  # www.fmod.com renders its docs with JavaScript. This host serves them as
+  # static HTML.
   let url = $"https://d1s9dnlmdewoh1.cloudfront.net/($major_minor)/studio/welcome-to-fmod-studio-revision-history.html"
   let response = http get --full --allow-errors $url
   if $optional and $response.status == 404 {
@@ -50,7 +52,7 @@ def ensure-early-access-versions-pruned [old_version: string]: nothing -> nothin
 }
 
 def latest-version [version: string]: nothing -> string {
-  let parts = $version | to-semver
+  let parts = $version | parse-version
   [
     (latest-release (major-minor $parts.major $parts.minor))
     (latest-release --optional (major-minor $parts.major ($parts.minor + 1)))
