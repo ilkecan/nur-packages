@@ -1,18 +1,15 @@
 {
   lib,
   stdenv,
-  callPackage,
   autoPatchelfHook,
   dpkg,
   qt6,
   wrapGAppsHook3,
   requireFile,
   icu56,
+  libopus,
 }:
 
-let
-  deepbindShimHook = callPackage ./deepbind-shim-hook.nix { };
-in
 stdenv.mkDerivation (finalAttrs: {
   pname = "fmodstudio";
   version = "2.03.16";
@@ -28,7 +25,6 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [
     autoPatchelfHook
-    deepbindShimHook
     dpkg
     qt6.wrapQtAppsHook
     wrapGAppsHook3 # GSettings schemas for GTK file dialogs (Qt's GTK theme)
@@ -61,16 +57,16 @@ stdenv.mkDerivation (finalAttrs: {
     runHook postInstall
   '';
 
-  dontWrapGApps = true;
-  deepbindShimLibraries = [
-    "libfsbvorbis"
+  # libstudio.so dlopen()s its bank encoders by bare name.
+  appendRunpaths = [
+    "${placeholder "out"}/lib" # libfsbvorbis.so
+    (lib.makeLibraryPath [ libopus ]) # libopus.so
   ];
 
+  dontWrapGApps = true;
+
   preFixup = ''
-    qtWrapperArgs+=(
-      "''${gappsWrapperArgs[@]}"
-      --prefix LD_LIBRARY_PATH : "$out/lib"
-    )
+    qtWrapperArgs+=("''${gappsWrapperArgs[@]}")
   '';
 
   # nixpkgs-update: no auto update
