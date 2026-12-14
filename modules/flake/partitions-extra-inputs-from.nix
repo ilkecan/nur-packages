@@ -19,9 +19,9 @@ let
       nodes = lib.mapAttrs loadNode lock.nodes;
       rootNode = nodes.${lock.root};
 
-      # `lib'.resolveFlakeLockNodeName` can't be used here. It returns the name
-      # of a lock node, so an override would have to replace a node. That fails
-      # in two cases:
+      # `lib'.ilkecan.resolveFlakeLockNodeName` can't be used here. It returns
+      # the name of a lock node, so an override would have to replace a node.
+      # That fails in two cases:
       # - With `b.follows = "a"`, `a` and `b` share a node. Overriding `b`
       #   would change `a` too.
       # - With `x.inputs.bar.follows = "a/bar"` and `a` overridden, `x` would
@@ -83,7 +83,7 @@ let
           inherit inputNodes;
           result =
             if node.flake or true then
-              lib'.callFlake { inherit inputs outPath sourceInfo; }
+              lib'.ilkecan.callFlake { inherit inputs outPath sourceInfo; }
             else
               sourceInfo // { inherit outPath sourceInfo; };
 
