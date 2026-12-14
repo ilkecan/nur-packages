@@ -221,24 +221,4 @@ in
     pkgs: name: pkgs.nur.repos.ilkecan.${name} or (import ../packages.nix { inherit pkgs; }).${name};
 
   storePathName = path: substring 33 (-1) (baseNameOf path);
-
-  writeNushellScript =
-    pkgs:
-    let
-      shell = "${pkgs.nushell}/${pkgs.nushell.shellPath}";
-    in
-    name: text:
-    pkgs.writeTextFile {
-      inherit name;
-      executable = true;
-
-      text = ''
-        #!${shell}
-        ${text}
-      '';
-
-      checkPhase = ''
-        target=$target ${shell} --no-config-file --no-std-lib --commands 'if not (nu-check --debug $env.target) { exit 1 }'
-      '';
-    };
 }
