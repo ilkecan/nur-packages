@@ -27,11 +27,7 @@ in
       };
     in
     {
-      # TODO: remove once https://github.com/nix-community/NUR/pull/1301 is
-      # included in the pinned revision
-      # NUR's CLI package interpolates `glibcLocales`, which is null outside of
-      # Linux with glibc.
-      apps = lib.mkIf (pkgs.glibcLocales != null) {
+      apps = {
         ${name} = {
           program = lib.getExe program;
           meta.description = "Evaluate this repository the way NUR does";
