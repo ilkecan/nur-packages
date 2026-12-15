@@ -9,7 +9,6 @@ let
     INFINITY
     importTree
     mkAbsolutePath
-    storePathName
     ;
 
   inherit (lib)
@@ -186,8 +185,6 @@ in
 
   isFlake = isType "flake";
 
-  isPatchedFlakeInput = x: storePathName x.outPath != "source";
-
   mkAbsolutePath =
     root: path:
     if isPath path then
@@ -214,6 +211,4 @@ in
           ) lock.root inputSpec;
     in
     resolveNodeName;
-
-  storePathName = path: substring 33 (-1) (baseNameOf path);
 }
