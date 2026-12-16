@@ -64,6 +64,24 @@ let
       '';
     };
 
+    extraGamescopeArgs = lib.mkOption {
+      type = with lib.types; listOf str;
+      default = [ ];
+      example = [ "--expose-wayland" ];
+      description = ''
+        Arguments appended to `SCB_GAMESCOPE_ARGS`. In an app configuration they extend the arguments of the profile instead of replacing them. Like `gamescopeArgs`, they are ignored when gamescope arguments are given before `--` in the launch options, unless `SCB_APPENDMODE` is set.
+      '';
+    };
+
+    extraCommandArgs = lib.mkOption {
+      type = with lib.types; listOf str;
+      default = [ ];
+      example = [ "--launcher-skip" ];
+      description = ''
+        Arguments appended to the game command (Steam's `%command%`), which ScopeBuddy keeps in `$command`. In an app configuration they come after the arguments of the profile.
+      '';
+    };
+
     commandPrefix = lib.mkOption {
       type = with lib.types; listOf str;
       default = [ ];
@@ -77,7 +95,7 @@ let
       type = lib.types.lines;
       default = "";
       description = ''
-        Bash appended to the configuration file. The game command, including `commandPrefix`, is available in `$command`.
+        Bash appended to the configuration file. The game command, including `commandPrefix` and `extraCommandArgs`, is available in `$command`.
       '';
     };
   };
@@ -97,6 +115,12 @@ let
       ++ lib.optional (
         c.gamescopeArgs != null
       ) "SCB_GAMESCOPE_ARGS=${lib.escapeShellArg (lib.escapeShellArgs c.gamescopeArgs)}"
+      ++ lib.optional (
+        c.extraGamescopeArgs != [ ]
+      ) "SCB_GAMESCOPE_ARGS+=${lib.escapeShellArg " ${lib.escapeShellArgs c.extraGamescopeArgs}"}"
+      ++ lib.optional (
+        c.extraCommandArgs != [ ]
+      ) "command+=${lib.escapeShellArg " ${lib.escapeShellArgs c.extraCommandArgs}"}"
       ++ lib.optional (
         c.commandPrefix != [ ]
       ) "command=${lib.escapeShellArg (lib.escapeShellArgs c.commandPrefix)}\" $command\""
