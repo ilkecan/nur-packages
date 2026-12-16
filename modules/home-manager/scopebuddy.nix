@@ -82,20 +82,11 @@ let
       '';
     };
 
-    commandPrefix = lib.mkOption {
-      type = with lib.types; listOf str;
-      default = [ ];
-      example = [ "gamemoderun" ];
-      description = ''
-        Command prepended to the game command (Steam's `%command%`). It runs inside gamescope when gamescope is used. A prefix from an app configuration is prepended to the prefix of the profile, so it runs first.
-      '';
-    };
-
     extraConfig = lib.mkOption {
       type = lib.types.lines;
       default = "";
       description = ''
-        Bash appended to the configuration file. The game command, including `commandPrefix` and `extraCommandArgs`, is available in `$command`.
+        Bash appended to the configuration file. The game command, including `extraCommandArgs`, is available in `$command`.
       '';
     };
   };
@@ -121,9 +112,6 @@ let
       ++ lib.optional (
         c.extraCommandArgs != [ ]
       ) "command+=${lib.escapeShellArg " ${lib.escapeShellArgs c.extraCommandArgs}"}"
-      ++ lib.optional (
-        c.commandPrefix != [ ]
-      ) "command=${lib.escapeShellArg (lib.escapeShellArgs c.commandPrefix)}\" $command\""
       ++ lib.optional (c.extraConfig != "") c.extraConfig
     );
 
