@@ -64,12 +64,22 @@ let
       '';
     };
 
+    extraConfig = lib.mkOption {
+      type = lib.types.lines;
+      default = "";
+      description = ''
+        Bash appended to the configuration file. The game command is available in `$command`, including `extraCommandArgs` in an app configuration.
+      '';
+    };
+  };
+
+  appOptions = configOptions // {
     extraGamescopeArgs = lib.mkOption {
       type = with lib.types; listOf str;
       default = [ ];
       example = [ "--expose-wayland" ];
       description = ''
-        Arguments appended to `SCB_GAMESCOPE_ARGS`. In an app configuration they extend the arguments of the profile instead of replacing them. Like `gamescopeArgs`, they are ignored when gamescope arguments are given before `--` in the launch options, unless `SCB_APPENDMODE` is set.
+        Arguments appended to the profile's `SCB_GAMESCOPE_ARGS`. Like `gamescopeArgs`, they are ignored when gamescope arguments are given before `--` in the launch options, unless `SCB_APPENDMODE` is set.
       '';
     };
 
@@ -78,21 +88,20 @@ let
       default = [ ];
       example = [ "--launcher-skip" ];
       description = ''
-        Arguments appended to the game command (Steam's `%command%`), which ScopeBuddy keeps in `$command`. In an app configuration they come after the arguments of the profile.
-      '';
-    };
-
-    extraConfig = lib.mkOption {
-      type = lib.types.lines;
-      default = "";
-      description = ''
-        Bash appended to the configuration file. The game command, including `extraCommandArgs`, is available in `$command`.
+        Arguments appended to the game command (Steam's `%command%`), which ScopeBuddy keeps in `$command`.
       '';
     };
   };
 
   toShellValue =
     value: if lib.isBool value then (if value then "1" else "0") else lib.escapeShellArg value;
+
+  # ScopeBuddy passes the gamescope arguments and the command through `eval`,
+  # so each argument is quoted once more.
+  #
+  # The leading spaces let app configurations append with `+=`.
+  toEvalArgs =
+    args: lib.escapeShellArg (lib.concatMapStrings (arg: " " + lib.escapeShellArg arg) args);
 
   renderConfig =
     c:
@@ -101,17 +110,12 @@ let
         name: value: if value == null then "unset ${name}" else "export ${name}=${toShellValue value}"
       ) c.environment
       ++ lib.mapAttrsToList (name: value: "${name}=${toShellValue value}") c.settings
-      # ScopeBuddy passes the gamescope arguments and the command through
-      # `eval`, so each argument is quoted once more.
+      ++ lib.optional (c.gamescopeArgs != null) "SCB_GAMESCOPE_ARGS=${toEvalArgs c.gamescopeArgs}"
+      # Only app configurations have the `extra*Args` options.
       ++ lib.optional (
-        c.gamescopeArgs != null
-      ) "SCB_GAMESCOPE_ARGS=${lib.escapeShellArg (lib.escapeShellArgs c.gamescopeArgs)}"
-      ++ lib.optional (
-        c.extraGamescopeArgs != [ ]
-      ) "SCB_GAMESCOPE_ARGS+=${lib.escapeShellArg " ${lib.escapeShellArgs c.extraGamescopeArgs}"}"
-      ++ lib.optional (
-        c.extraCommandArgs != [ ]
-      ) "command+=${lib.escapeShellArg " ${lib.escapeShellArgs c.extraCommandArgs}"}"
+        c.extraGamescopeArgs or [ ] != [ ]
+      ) "SCB_GAMESCOPE_ARGS+=${toEvalArgs c.extraGamescopeArgs}"
+      ++ lib.optional (c.extraCommandArgs or [ ] != [ ]) "command+= ${toEvalArgs c.extraCommandArgs}"
       ++ lib.optional (c.extraConfig != "") c.extraConfig
     );
 
@@ -150,7 +154,7 @@ in
     };
 
     apps = lib.mkOption {
-      type = lib.types.attrsOf (lib.types.submodule { options = configOptions; });
+      type = lib.types.attrsOf (lib.types.submodule { options = appOptions; });
       default = { };
       example = lib.literalExpression ''
         {
