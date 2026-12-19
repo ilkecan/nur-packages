@@ -6,6 +6,8 @@ pr = "https://github.com/NixOS/nixpkgs/pull/493671"
 
 [flake-input-linter]
 
+[flatseal]
+
 [fmodstudio]
 pr = "https://github.com/NixOS/nixpkgs/pull/491823"
 
