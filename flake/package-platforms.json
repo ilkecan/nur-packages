@@ -61,6 +61,16 @@
       "x86_64-linux"
     ]
   },
+  "jasmine-gjs": {
+    "available": [
+      "aarch64-linux",
+      "x86_64-linux"
+    ],
+    "build": [
+      "aarch64-linux",
+      "x86_64-linux"
+    ]
+  },
   "pokeclicker": {
     "available": [
       "aarch64-linux",
