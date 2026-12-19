@@ -31,6 +31,16 @@
       "x86_64-linux"
     ]
   },
+  "flatseal": {
+    "available": [
+      "aarch64-linux",
+      "x86_64-linux"
+    ],
+    "build": [
+      "aarch64-linux",
+      "x86_64-linux"
+    ]
+  },
   "fmodstudio": {
     "available": [
       "x86_64-linux"
