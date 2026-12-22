@@ -15,15 +15,13 @@
 
 buildNpmPackage (finalAttrs: {
   pname = "eez-studio";
-  version = "0.29.0-unstable-2026-12-09";
+  version = "0.30.0";
 
   src = fetchFromGitHub {
     owner = "eez-open";
     repo = "studio";
-    # There isn't any release that include the fixes to support electron_43.
-    # Switch to using `tag` instead of `rev` after 0.29.1+.
-    rev = "a77ebfcf5c689b53b05359e300bf1cdb64dbc42e";
-    hash = "sha256-7BiI4TW38XZu+qijzNKt1sqvEQCHBUz0OtIEgTUhM68=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-61tbAYD/8NT1h3d4K9ZUWnsXMGjhdaDfi90i/02ko7k=";
   };
 
   npmDepsHash = "sha256-q1zJIJ97pAroUiewEySnqy0ytLT6KPMv+BytBr3HkEg=";
@@ -119,18 +117,12 @@ buildNpmPackage (finalAttrs: {
     runHook postInstall
   '';
 
-  # TODO remove `extraArgs` after 0.29.1+
-  passthru.updateScript = nix-update-script {
-    extraArgs = [
-      "--version"
-      "branch"
-    ];
-  };
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "Cross-platform low-code GUI and automation tool for embedded systems and T&M equipment";
     homepage = "https://www.envox.eu/studio/studio-introduction/";
-    changelog = "https://github.com/eez-open/studio/releases/tag/v0.29.0"; # TODO use `finalAttrs.src.tag` after 0.29.1+
+    changelog = "https://github.com/eez-open/studio/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.gpl3Only;
     maintainers = with lib.maintainers; [ ilkecan ];
     platforms = lib.platforms.linux;
