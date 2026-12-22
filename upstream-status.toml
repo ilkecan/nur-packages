@@ -5,6 +5,7 @@ pr = "https://github.com/NixOS/nixpkgs/pull/542677"
 pr = "https://github.com/NixOS/nixpkgs/pull/493671"
 
 [flake-input-linter]
+pr = "https://github.com/NixOS/nixpkgs/pull/606126"
 
 [flatseal]
 pr = "https://github.com/NixOS/nixpkgs/pull/605931"
