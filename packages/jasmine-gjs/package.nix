@@ -47,8 +47,6 @@ stdenv.mkDerivation (_finalAttrs: {
     license = lib.licenses.mit;
     mainProgram = "jasmine";
     maintainers = with lib.maintainers; [ ilkecan ];
-    # Should work on other platforms that gjs supports, but only Linux has been
-    # tested.
-    platforms = lib.platforms.linux;
+    inherit (gjs.meta) platforms;
   };
 })

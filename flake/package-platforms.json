@@ -73,10 +73,12 @@
   },
   "jasmine-gjs": {
     "available": [
+      "aarch64-darwin",
       "aarch64-linux",
       "x86_64-linux"
     ],
     "build": [
+      "aarch64-darwin",
       "aarch64-linux",
       "x86_64-linux"
     ]
