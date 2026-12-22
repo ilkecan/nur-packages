@@ -30,6 +30,12 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-0+9gHZ23UyDH+f+Ii02QoxSe/CvQ8uY+D9mScYBT8oQ=";
   };
 
+  patches = [
+    # gjs derives the gresource file names from the invocation name, which
+    # wrapGAppsHook4 changes to `.com.github.tchx84.Flatseal-wrapped`.
+    ./fix-entry-point-name.patch
+  ];
+
   __structuredAttrs = true;
   strictDeps = true;
 
@@ -56,12 +62,6 @@ stdenv.mkDerivation (finalAttrs: {
     dbus
     jasmine-gjs
     xvfb-run
-  ];
-
-  patches = [
-    # gjs derives the gresource file names from the invocation name, which
-    # wrapGAppsHook4 changes to `.com.github.tchx84.Flatseal-wrapped`.
-    ./fix-entry-point-name.patch
   ];
 
   doCheck = true;
