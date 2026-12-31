@@ -2,6 +2,10 @@
 
 Backwards-incompatible changes, by commit date. Later changes that make an entry outdated are listed too.
 
+## 2027-01-01
+
+- `archi` has been added back.
+
 ## 2026-12-31
 
 - `scopebuddy` has been removed because Nixpkgs has included it since version 26.11. Replace `pkgs.nur.repos.ilkecan.scopebuddy` with `pkgs.scopebuddy`.
