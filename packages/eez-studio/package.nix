@@ -15,16 +15,16 @@
 
 buildNpmPackage (finalAttrs: {
   pname = "eez-studio";
-  version = "0.30.0";
+  version = "0.30.1";
 
   src = fetchFromGitHub {
     owner = "eez-open";
     repo = "studio";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-61tbAYD/8NT1h3d4K9ZUWnsXMGjhdaDfi90i/02ko7k=";
+    hash = "sha256-+Mik37Gae+L03qDZ7DDbWclc4Tylrc6ApwE/+ghqZGA=";
   };
 
-  npmDepsHash = "sha256-q1zJIJ97pAroUiewEySnqy0ytLT6KPMv+BytBr3HkEg=";
+  npmDepsHash = "sha256-H6RLlf59CJ3CZ7mexCQTBT+lCh3VmEYx7b2rpRkyCl4=";
 
   __structuredAttrs = true;
 
