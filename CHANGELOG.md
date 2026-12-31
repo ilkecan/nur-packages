@@ -5,6 +5,7 @@ Backwards-incompatible changes, by commit date. Later changes that make an entry
 ## 2026-12-31
 
 - `zellij-autolock` has been removed because Nixpkgs has included it since version 26.11. Replace `${pkgs.nur.repos.ilkecan.zellij-autolock}/share/zellij/plugins/zellij-autolock.wasm` with `${pkgs.zellijPlugins.autolock}`.
+- `zellij-workspace` has been removed because Nixpkgs has included it since version 26.11. Replace `${pkgs.nur.repos.ilkecan.zellij-workspace}/share/zellij/plugins/zellij-workspace.wasm` with `${pkgs.zellijPlugins.workspace}`.
 
 ## 2026-12-16
 
