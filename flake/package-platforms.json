@@ -112,15 +112,5 @@
       "aarch64-linux",
       "x86_64-linux"
     ]
-  },
-  "wl-find-cursor": {
-    "available": [
-      "aarch64-linux",
-      "x86_64-linux"
-    ],
-    "build": [
-      "aarch64-linux",
-      "x86_64-linux"
-    ]
   }
 }
