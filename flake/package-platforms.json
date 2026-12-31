@@ -122,15 +122,5 @@
       "aarch64-linux",
       "x86_64-linux"
     ]
-  },
-  "zellij-workspace": {
-    "available": [
-      "aarch64-linux",
-      "x86_64-linux"
-    ],
-    "build": [
-      "aarch64-linux",
-      "x86_64-linux"
-    ]
   }
 }
